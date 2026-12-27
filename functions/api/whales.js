@@ -47,15 +47,16 @@ async function fetchTopPools() {
     }
   } catch {}
 
-  // DexScreener fallback
+  // DexScreener v1 Ink tokens endpoint (reliable from Cloudflare Edge)
   try {
-    const r = await fetchWithTimeout("https://api.dexscreener.com/latest/dex/tokens/0x4200000000000000000000000000000000000006,0x0200c29006150606b650577bbe7b6248f58470c1,0xc7d264d906b488ef6660005af5450c979f58006c", {
-      headers: { accept: "application/json" }
+    const r = await fetchWithTimeout("https://api.dexscreener.com/tokens/v1/ink/0x4200000000000000000000000000000000000006,0x0200c29006150606b650577bbe7b6248f58470c1,0x2d270e6886d130d724215a266106e6832161eaed,0x73e0c0d45e048d25fc26fa3159b0aa04bfa4db98,0xc7d264d906b488ef6660005af5450c979f58006c", {
+      headers: { accept: "application/json", "user-agent": "InkTrace/1.0" }
     }, 4500);
     if (r.ok) {
       const d = await r.json();
+      const arr = Array.isArray(d) ? d : (d.pairs || []);
       const seen = new Set();
-      return (d.pairs || [])
+      return arr
         .filter((p) => p.chainId === "ink" && !seen.has(p.pairAddress) && seen.add(p.pairAddress))
         .sort((a, b) => Number(b.volume?.h24 || 0) - Number(a.volume?.h24 || 0))
         .slice(0, 15)
