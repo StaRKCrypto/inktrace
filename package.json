@@ -1,0 +1,11 @@
+{
+  "name": "inktrace",
+  "version": "1.0.0",
+  "description": "Open-source Smart-Money Wallet Forensics, Funding-Source & Deployer-Cluster Tracker + AI Agent Reputation API for Ink Mainnet (Chain ID 57073).",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public --project-name inktrace"
+  },
+  "dependencies": {}
+}

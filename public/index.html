@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InkTrace — Smart-Money Wallet Forensics &amp; AI Agent Reputation API for Ink</title>
+  <meta name="description" content="Live Smart-Money Wallet Forensics, Funding-Source & Deployer-Cluster Tracker + AI Agent Reputation API for Ink Mainnet (Chain ID 57073)." />
+  <meta property="og:title" content="InkTrace — Trace Smart Money &amp; Deployer Clusters on Ink" />
+  <meta property="og:description" content="100% live archive RPC first-funder tracing, deterministic CREATE deployer-cluster scanning, whale tape, and MIT open-source AI agent reputation API." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="brand" href="/">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="url(#it1)" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <circle cx="12" cy="12" r="4" stroke="#00e599" stroke-width="2"/>
+              <path d="M12 2V5M12 19V22M2 12H5M19 12H22" stroke="#00f0ff" stroke-width="1.8" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="it1" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#00e599"/>
+                  <stop offset="1" stop-color="#7c4dff"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="brand-name">InkTrace</span>
+          <span class="brand-tag">MIT OPEN SOURCE</span>
+        </a>
+
+        <nav class="suite-nav" aria-label="StaRK Ink Suite">
+          <a class="suite-link" href="https://inkshield-ogv.pages.dev" target="_blank" rel="noopener">InkShield ↗</a>
+          <a class="suite-link active" href="/">InkTrace</a>
+        </nav>
+      </div>
+
+      <div class="hud-right">
+        <div class="telemetry-pill" id="chainTelemetry">
+          <span class="dot-live"></span>
+          <span>INK 57073 · syncing...</span>
+        </div>
+        <a class="btn-ghost" href="https://github.com/StaRKCrypto/inktrace" target="_blank" rel="noopener">GitHub Repo ↗</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">INK MAINNET (57073) · ARCHIVE RPC WALLET FORENSICS &amp; SMART-MONEY INTELLIGENCE</div>
+      <h1>Trace Smart Money on Ink.<br/>Expose Deployer Clusters.</h1>
+      <p>
+        Trustless archive-node first-funder tracing, deterministic <code>CREATE</code> deployer-cluster scanning,
+        live whale block tape, and a free MIT open-source AI agent reputation API — paired with
+        <a href="https://inkshield-ogv.pages.dev" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">InkShield</a>.
+      </p>
+
+      <form class="scanner-box" id="traceForm">
+        <input
+          id="addrInput"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Paste any Ink Mainnet wallet, deployer, or contract address (0x...)"
+          aria-label="Ink wallet address"
+        />
+        <button class="btn-primary" id="traceBtn" type="submit">Trace Wallet</button>
+      </form>
+
+      <div class="quick-pills" id="quickPills">
+        <span class="quick-label">LIVE INK TARGETS:</span>
+        <button class="pill" data-addr="0x360e68faccca8ca495c1b759fd9eee466db9fb32">Uniswap v4 PM</button>
+        <button class="pill" data-addr="0x4200000000000000000000000000000000000010">Ink L2 Bridge</button>
+        <button class="pill" data-addr="0x4200000000000000000000000000000000000006">Canonical WETH</button>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="forensics">01 · Wallet Forensics &amp; Cluster</button>
+      <button class="tab-btn" data-tab="whales">02 · Live Ink Whale Tape <span id="whaleBadge" class="mono"></span></button>
+      <button class="tab-btn" data-tab="sdk">03 · AI Agent Reputation API &amp; MCP</button>
+    </nav>
+
+    <!-- TAB 1: WALLET FORENSICS -->
+    <main id="panel-forensics" class="panel active">
+      <div id="walletOutput">
+        <div class="card empty-state">Loading live Ink Mainnet wallet trace...</div>
+      </div>
+    </main>
+
+    <!-- TAB 2: LIVE WHALE TAPE -->
+    <section id="panel-whales" class="panel">
+      <div class="card">
+        <div class="toolbar">
+          <div class="subtabs">
+            <button class="btn-ghost active" data-sub="transfers">Whale Transfers</button>
+            <button class="btn-ghost" data-sub="wallets">Active Smart-Money Wallets</button>
+            <button class="btn-ghost" data-sub="deployments">New Contract Deployers</button>
+            <button class="btn-ghost" data-sub="pools">Top Ink DEX Pools</button>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="whaleSearch" type="text" placeholder="Filter 0x / symbol..." style="background:#070a14;border:1px solid rgba(255,255,255,0.12);color:#eef2ff;padding:7px 12px;border-radius:9px;font-family:var(--mono);font-size:12px;outline:none;" />
+            <button class="btn-ghost" id="whaleRefreshBtn">Refresh ↻</button>
+          </div>
+        </div>
+        <div id="whaleTableArea" class="table-wrap">
+          <div class="empty-state">Scanning live Ink Mainnet blocks...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: AI AGENT SDK & MCP -->
+    <section id="panel-sdk" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">
+            <span>REST API · Zero-Key Free Endpoints</span>
+            <button class="btn-ghost" id="copyCurlBtn">Copy curl</button>
+          </div>
+          <pre class="code-block" id="curlSnippet">curl -s "https://inktrace-6zg.pages.dev/api/wallet?address=0x360e68faccca8ca495c1b759fd9eee466db9fb32" | jq '{reputation_score, label, agent_gate, account, funding_source, deployer_cluster}'
+
+# Live Whale &amp; Smart-Money Tape (14 latest blocks + ERC-20 whale transfers)
+curl -s "https://inktrace-6zg.pages.dev/api/whales" | jq '{latest_block, txs_scanned, top_wallet: .active_wallets[0]}'
+
+# Live Ink Mainnet RPC Telemetry
+curl -s "https://inktrace-6zg.pages.dev/api/stats"</pre>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>TypeScript AI Agent Counterparty Guard</span>
+            <button class="btn-ghost" id="copyTsBtn">Copy TS</button>
+          </div>
+          <pre class="code-block" id="tsSnippet">import { InkTraceClient } from "./sdk";
+
+const trace = new InkTraceClient("https://inktrace-6zg.pages.dev");
+
+// Pre-interaction AI agent counterparty check on Ink (57073)
+const check = await trace.checkCounterparty(counterpartyAddress, {
+  minReputationScore: 55,
+  blockSerialDeployers: true,
+  minAgeDays: 3
+});
+
+if (!check.trusted) {
+  throw new Error(`Blocked by InkTrace: ${check.reason}`);
+}</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>MCP Tool Schema (sdk/mcp-tool.json) · Drop Into Any AI Agent</span>
+          <button class="btn-ghost" id="copyMcpBtn">Copy MCP JSON</button>
+        </div>
+        <pre class="code-block" id="mcpSnippet">{
+  "name": "inktrace_trace_wallet",
+  "description": "Trace any Ink Mainnet (Chain ID 57073) wallet for funding-source origin, wallet age, live ETH & canonical token holdings, deterministic CREATE deployer-cluster contracts, recent counterparties, and an AI-agent reputation gate (TRUSTED / NEUTRAL / CAUTION).",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "address": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" }
+    },
+    "required": ["address"]
+  },
+  "endpoint": {
+    "method": "GET",
+    "url": "https://inktrace-6zg.pages.dev/api/wallet?address={address}"
+  }
+}</pre>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>StaRK Ink Open-Source Security &amp; Intelligence Suite · 100% Live Ink Mainnet (Chain ID 57073)</div>
+      <div style="display:flex;gap:16px;">
+        <a href="https://inkshield-ogv.pages.dev" target="_blank" rel="noopener">InkShield Scanner ↗</a>
+        <a href="https://github.com/StaRKCrypto/inktrace" target="_blank" rel="noopener">InkTrace GitHub (MIT) ↗</a>
+        <a href="https://github.com/StaRKCrypto/inkshield" target="_blank" rel="noopener">InkShield GitHub (MIT) ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

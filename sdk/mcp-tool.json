@@ -1,0 +1,21 @@
+{
+  "name": "inktrace_trace_wallet",
+  "description": "Trace any Ink Mainnet (Chain ID 57073) wallet for funding-source origin, wallet age, live ETH & canonical token holdings, deterministic CREATE deployer-cluster contracts, recent counterparties, and an AI-agent reputation gate (TRUSTED / NEUTRAL / CAUTION).",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "address": {
+        "type": "string",
+        "pattern": "^0x[a-fA-F0-9]{40}$",
+        "description": "42-character EVM wallet or contract address on Ink Mainnet (57073)"
+      }
+    },
+    "required": [
+      "address"
+    ]
+  },
+  "endpoint": {
+    "method": "GET",
+    "url": "https://inktrace-6zg.pages.dev/api/wallet?address={address}"
+  }
+}
