@@ -6,7 +6,7 @@ Part of the **StaRK Ink Open-Source Security & Intelligence Suite** alongside [*
 
 ## Live App & API
 - **Live HUD:** https://inktrace-6zg.pages.dev (custom domain: `inktrace.stark-bot.com`)
-- **Companion Token Auditor:** https://inkshield-ogv.pages.dev
+- **Companion Token Auditor:** https://tools.stark-bot.com/inkshield/
 
 ## Core Capabilities (100% Live Ink Mainnet RPC — Zero Mock Data)
 1. **Archive-Node First-Funder & Wallet Age Tracer (`GET /api/wallet?address=0x...`)**
